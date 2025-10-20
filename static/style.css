@@ -1,0 +1,318 @@
+/* ================================
+   🔹 General Page Reset & Defaults
+   ================================ */
+body {
+    margin: 0; /* Remove default browser margin */
+    font-family: Arial, sans-serif; /* Clean, modern font */
+    background-color: #f9f9f9; /* Light background for readability */
+    color: #333; /* Dark gray text for contrast */
+}
+
+/* ================================
+   🔹 Top Bar (with video background)
+   ================================ */
+.top-bar {
+    position: relative; /* Needed so video and text layer correctly */
+    color: #fff; /* White text by default */
+    text-align: center; /* Center align title */
+    height: 200px; /* Controls top bar height */
+    overflow: hidden; /* Prevents video overflow */
+    display: flex; /* Use flexbox to center content */
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+}
+
+.top-video {
+    position: absolute; /* Positioned behind the text */
+    top: 0;
+    left: 0;
+    width: 100%; /* Cover full width */
+    height: 100%; /* Cover full height */
+    object-fit: cover; /* Scale video without distortion */
+    z-index: 0; /* Keeps video behind text */
+}
+
+.top-bar h1 {
+    position: relative; /* Stays above video */
+    z-index: 1; /* Higher than video */
+    margin: 0;
+    color: #fff; /* White title text */
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6); /* Makes text readable over video */
+}
+
+/* ================================
+   🔹 Page Layout (Sidebar + Content)
+   ================================ */
+.main-container {
+    display: flex; /* Sidebar + content side by side */
+    min-height: 100vh; /* Full viewport height */
+}
+
+.sidebar {
+    width: 200px; /* Fixed width */
+    background-color: #333; /* Dark sidebar */
+    padding: 20px; /* Inner spacing */
+}
+
+.sidebar ul {
+    list-style: none; /* Remove bullet points */
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    margin: 10px 0; /* Space between links */
+}
+
+.content {
+    flex: 1; /* Take up remaining space */
+    padding: 20px;
+    background: #fff; /* White main area */
+}
+
+/* ================================
+   🔹 Sidebar Navigation Buttons
+   ================================ */
+.sidebar .nav-btn {
+    display: block; /* Full width buttons */
+    width: 100%;
+    text-align: center; /* Center text */
+    padding: 12px 0; /* Even height */
+    margin: 10px 0; /* Spacing between buttons */
+    font-weight: bold; /* Make labels strong */
+    font-size: 1em; /* Consistent font size */
+    background-color: #007bff; /* Blue buttons */
+    color: #fff; /* White text */
+    border-radius: 6px; /* Rounded corners */
+    text-decoration: none; /* Remove underline */
+    transition: background 0.3s ease, transform 0.2s ease; /* Smooth hover */
+    box-sizing: border-box; /* Prevent padding from stretching width */
+}
+
+.sidebar .nav-btn:hover {
+    background-color: #0056b3; /* Darker on hover */
+    transform: scale(1.05); /* Slight grow effect */
+}
+
+/* ================================
+   🔹 Action Buttons (Update/Delete/etc.)
+   ================================ */
+.action-btn {
+    display: inline-block; /* Inline but styled like buttons */
+    padding: 8px 14px;
+    margin: 4px 5px; /* Small spacing */
+    text-decoration: none; /* No underline */
+    color: white;
+    background-color: #28a745; /* Green */
+    border-radius: 6px;
+    transition: background 0.2s; /* Smooth hover */
+    font-size: 0.9em;
+}
+
+.action-btn:hover {
+    background-color: #1e7e34; /* Darker green on hover */
+}
+
+/* ================================
+   🔹 Listings (House/Item Cards)
+   ================================ */
+.listing {
+    padding: 15px;
+    border: 1px solid #ddd; /* Light border */
+    border-radius: 8px; /* Rounded box */
+    margin-bottom: 20px;
+    background: #fafafa; /* Light gray */
+}
+
+.listing img {
+    margin: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    max-width: 100%; /* Responsive images */
+    height: auto;
+}
+
+/* ================================
+   🔹 Animated Title (Slides in from right)
+   ================================ */
+.animated-slide {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #fff; /* White text */
+    text-align: center;
+    position: relative;
+    animation: slideCenter 4s ease-in-out forwards; /* Run slide animation */
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.6); /* Improve readability */
+}
+
+/* Slide animation keyframes */
+@keyframes slideCenter {
+    0% {
+        opacity: 0;
+        transform: translateX(100%); /* Start outside right */
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-100%); /* Move too far left */
+    }
+    100% {
+        transform: translateX(0); /* Settle in center */
+    }
+}
+
+/* ================================
+   🔹 Login Page Styling
+   ================================ */
+.login-container {
+    display: flex; /* Center box */
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 200px); /* Fit below top-bar */
+    background: #f0f2f5; /* Light gray */
+}
+
+.login-box {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.15); /* Soft shadow */
+    width: 350px;
+    text-align: center;
+}
+
+.login-box h2 {
+    margin-bottom: 20px;
+    color: #007bff; /* Blue heading */
+    font-size: 1.8em;
+}
+
+.login-box input[type="text"],
+.login-box input[type="password"] {
+    width: 100%; /* Full width inputs */
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-size: 1em;
+}
+
+.login-box input[type="text"]:focus,
+.login-box input[type="password"]:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.5); /* Blue glow */
+}
+
+.login-box button {
+    width: 100%; /* Full width button */
+    padding: 12px;
+    margin-top: 15px;
+    background-color: #007bff; /* Blue button */
+    color: #fff;
+    font-size: 1em;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-box button:hover {
+    background-color: #0056b3; /* Darker blue */
+}
+
+/* Back to home link below login form */
+.login-box .back-home {
+    display: inline-block;
+    margin-top: 15px;
+    text-decoration: none;
+    color: #007bff;
+    font-size: 0.95em;
+    transition: color 0.3s;
+}
+
+.login-box .back-home:hover {
+    color: #0056b3;
+}
+
+/* ================================
+   🔹 Slideshow Styling
+   ================================ */
+.slideshow-container {
+    position: relative;
+    max-width: 400px; /* Limit width */
+    margin: 15px auto; /* Center horizontally */
+    border-radius: 10px;
+    overflow: hidden; /* Hide overflow */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Shadow around */
+}
+
+.mySlides {
+    display: none; /* Hide all slides by default */
+    text-align: center;
+}
+
+.mySlides img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+
+/* Fade-in animation for slideshow */
+.fade {
+    animation: fadeEffect 1s ease-in-out; /* Run fade animation */
+}
+
+/* Keyframes for fade animation */
+@keyframes fadeEffect {
+    from { opacity: .4 } /* Start transparent */
+    to { opacity: 1 }    /* End fully visible */
+}
+
+/* Navigation arrows (next/prev buttons) */
+.prev, .next {
+    cursor: pointer; /* Pointer cursor */
+    position: absolute;
+    top: 50%; /* Center vertically */
+    padding: 12px;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s; /* Smooth hover */
+    user-select: none; /* Prevent text selection */
+    background: rgba(0,0,0,0.4); /* Semi-transparent black */
+    transform: translateY(-50%); /* Center properly */
+    border-radius: 50%; /* Round buttons */
+}
+/* Right arrow → */
+.next {
+    right: 10px; /* Place arrow on right */
+}
+/* Left arrow ← */
+.prev {
+    left: 10px; /* Place arrow on left */
+}
+/* Hover effect: arrows get darker */
+.prev:hover, .next:hover {
+    background: rgba(0,0,0,0.7); /* Darker hover */
+}
+
+/* Dots (below slideshow) */
+.dots {
+    text-align: center;
+    margin-top: 8px;
+}
+/* Dots (below slideshow) */
+.dot {
+    cursor: pointer;
+    height: 12px;
+    width: 12px;
+    margin: 0 3px;
+    background: #bbb; /* Gray dots */
+    border-radius: 50%; /* Round */
+    display: inline-block;
+    transition: background 0.6s ease;
+}
+
+.active, .dot:hover {
+    background: #007bff; /* Highlight active/hover dot */
+}

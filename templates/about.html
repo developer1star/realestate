@@ -1,0 +1,57 @@
+<!DOCTYPE html> <!-- Declare this as an HTML5 document -->
+<html lang="en"> <!-- Root HTML element, language set to English -->
+<head>
+    <meta charset="UTF-8"> <!-- Set character encoding -->
+    <title>About Us - Real Estate</title> <!-- Browser tab title -->
+    
+    <!-- Link external CSS stylesheet located in Flask static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 🔹 Top bar with looping video background -->
+    <div class="top-bar">
+        <!-- Video element plays automatically, muted, loops continuously -->
+        <video autoplay muted loop playsinline class="top-video">
+            <!-- Source video loaded from Flask static folder -->
+            <source src="{{ url_for('static', filename='firework.mp4') }}" type="video/mp4">
+        </video>
+        <!-- Animated heading text -->
+        <h1 class="animated-slide">🏠 About Us</h1>
+    </div>
+
+    <!-- 🔹 Main page container holding sidebar and content -->
+    <div class="main-container">
+
+        <!-- Sidebar with navigation links -->
+        <div class="sidebar">
+            <ul>
+                <!-- Link to Home page -->
+                <li><a href="{{ url_for('home') }}" class="nav-btn">Home</a></li>
+                <!-- Link to About page -->
+                <li><a href="{{ url_for('about') }}" class="nav-btn">About Us</a></li>
+                <!-- Link to Contact page -->
+                <li><a href="{{ url_for('contact') }}" class="nav-btn">Contact</a></li>
+                <!-- Link to Login page -->
+                <li><a href="{{ url_for('login') }}" class="nav-btn">Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Right-hand side content area -->
+        <div class="content">
+            <!-- Subheading -->
+            <h2>Who We Are</h2>
+            <!-- Introductory paragraph -->
+            <p>
+                Welcome to our Real Estate Portal. We are dedicated to connecting buyers, renters, and sellers 
+                with the best property opportunities. Our mission is to simplify the real estate process and 
+                make it accessible to everyone.
+            </p>
+            <!-- Additional information paragraph -->
+            <p>
+                With years of experience in the real estate industry, we aim to provide reliable, secure, and 
+                user-friendly services for all your property needs.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

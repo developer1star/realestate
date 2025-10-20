@@ -1,0 +1,84 @@
+<!DOCTYPE html> <!-- Declares this file as an HTML5 document -->
+<html lang="en"> <!-- Root element, specifies language as English -->
+<head>
+    <meta charset="UTF-8"> <!-- Sets character encoding to UTF-8 -->
+    <title>Real Estate Homepage</title> <!-- Title displayed in browser tab -->
+
+    <!-- Link to external CSS file stored in /static/style.css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body> <!-- Start of page body -->
+
+    <!-- Top bar section -->
+    <div class="top-bar">
+        <!-- Background video playing in a loop -->
+        <video autoplay muted loop playsinline class="top-video">
+            <source src="{{ url_for('static', filename='firework.mp4') }}" type="video/mp4">
+        </video>
+        <!-- Main heading with animation -->
+        <h1 class="animated-slide"> Real Estate Portal</h1>
+    </div>
+
+    <!-- Main container holding sidebar + content -->
+    <div class="main-container">
+
+        <!-- Sidebar navigation menu -->
+        <div class="sidebar">
+            <ul>
+                <!-- Navigation links -->
+                <li><a href="{{ url_for('home') }}" class="nav-btn">Home</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-btn">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}" class="nav-btn">Contact</a></li>
+                <li><a href="{{ url_for('login') }}" class="nav-btn">Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Main right-side content -->
+        <div class="content">
+            <!-- Welcome message -->
+            <h2>Welcome to the Real Estate Portal</h2>
+            <p>Browse, Buy, Rent, or Sell properties easily.</p>
+            <p>Click <strong>Login</strong> to add or manage property listings.</p>
+
+            <hr> <!-- Horizontal line separator -->
+            <h2>All Listings</h2> <!-- Section title for listings -->
+
+            <!-- Jinja2 condition: check if there are listings -->
+            {% if listings %}
+                <!-- Loop through each listing returned from the database -->
+                {% for listing in listings %}
+                    <!-- Each listing displayed in its own div -->
+                    <div class="listing" id="listing-{{ listing['id'] }}">
+                        <!-- Show listing number in the loop -->
+                        <h3>Listing #{{ loop.index }}</h3>
+
+                        <!-- Display property details from database -->
+                        <p><strong>Type:</strong> {{ listing['property_type'] }}</p>
+                        <p><strong>Size:</strong> {{ listing['size'] }}</p>
+                        <p><strong>City:</strong> {{ listing['city'] }}</p>
+                        <p><strong>Deal:</strong> {{ listing['deal_type'] }}</p>
+                        <p><strong>Bathrooms:</strong> {{ listing['bathrooms'] }}</p>
+                        <p><strong>Price:</strong> ${{ listing['price'] }}</p>
+
+                        <!-- If listing has photos -->
+                        {% if listing['photos'] %}
+                            <div class="photos">
+                                <!-- Loop through each photo (comma-separated in DB) -->
+                                {% for photo in listing['photos'].split(',') %}
+                                    <!-- Display each photo -->
+                                    <img src="{{ url_for('uploaded_file', filename=photo) }}" 
+                                         alt="Property Photo" width="200" style="margin:5px;">
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    <hr> <!-- Separator line between listings -->
+                {% endfor %}
+            {% else %}
+                <!-- If there are no listings, show this message -->
+                <p>No listings available yet.</p>
+            {% endif %}
+        </div> <!-- End of content -->
+    </div> <!-- End of main container -->
+</body>
+</html> <!-- End of HTML document -->

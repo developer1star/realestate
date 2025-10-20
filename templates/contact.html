@@ -1,0 +1,73 @@
+<!DOCTYPE html> <!-- Declare this as an HTML5 document -->
+<html lang="en"> <!-- Start of the HTML document, language set to English -->
+<head>
+    <meta charset="UTF-8"> <!-- Character encoding for the page -->
+    <title>Contact Us</title> <!-- Title that appears in the browser tab -->
+    
+    <!-- Link to external CSS file stored in Flask static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 🔹 Top bar with background video and title -->
+    <div class="top-bar">
+        <!-- Background looping video -->
+        <video autoplay muted loop playsinline class="top-video">
+            <!-- Load video file from Flask static folder -->
+            <source src="{{ url_for('static', filename='firework.mp4') }}" type="video/mp4">
+        </video>
+        <!-- Page heading with animation -->
+        <h1 class="animated-slide">📞 Contact Us</h1>
+    </div>
+
+    <!-- 🔹 Main layout container -->
+    <div class="main-container">
+
+        <!-- Sidebar with navigation menu -->
+        <div class="sidebar">
+            <ul>
+                <!-- Navigation links calling Flask routes -->
+                <li><a href="{{ url_for('home') }}" class="nav-btn">Home</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-btn">About Us</a></li>
+                <li><a href="{{ url_for('contact') }}" class="nav-btn">Contact</a></li>
+                <li><a href="{{ url_for('login') }}" class="nav-btn">Login</a></li>
+            </ul>
+        </div>
+
+        <!-- Right content area -->
+        <div class="content">
+            <!-- Page subheading -->
+            <h2>Get in Touch</h2>
+            <!-- Instructional text -->
+            <p>If you have questions, please fill out the form below:</p>
+
+            <!-- Flask flash messages (e.g., success confirmation) -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <!-- Display each flashed message in green bold text -->
+                  <p style="color: green; font-weight: bold;">{{ message }}</p>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <!-- Contact form, POST request to /contact route -->
+            <form method="POST" action="{{ url_for('contact') }}">
+                <!-- Input for user's name -->
+                <label for="name">Name:</label><br>
+                <input type="text" id="name" name="name" required><br><br>
+
+                <!-- Input for user's email -->
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" required><br><br>
+
+                <!-- Input for message text -->
+                <label for="message">Message:</label><br>
+                <textarea id="message" name="message" required></textarea><br><br>
+
+                <!-- Submit button -->
+                <button type="submit" class="action-btn">Send</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

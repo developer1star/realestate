@@ -1,0 +1,43 @@
+<!DOCTYPE html> <!-- Defines the document type as HTML5 -->
+<html>
+<head>
+    <!-- Title of the page shown in the browser tab -->
+    <title>Update Listing</title>
+
+    <!-- Link to the external CSS stylesheet stored in static/style.css -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Top bar section that shows the heading "Update Listing" -->
+    <div class="topbar">Update Listing</div>
+
+    <!-- Main container that holds the update form -->
+    <div class="container">
+
+        <!-- Form that sends data to the server (Flask route) using POST method -->
+        <form method="POST">
+            
+            <!-- Input for property type, pre-filled with data from database column index [1] -->
+            Property Type: <input type="text" name="type" value="{{ listing[1] }}" required><br>
+
+            <!-- Input for property size, pre-filled with database column index [2] -->
+            Size: <input type="text" name="size" value="{{ listing[2] }}" required><br>
+
+            <!-- Input for city name, pre-filled with database column index [3] -->
+            City: <input type="text" name="city" value="{{ listing[3] }}" required><br>
+
+            <!-- Input for deal type (e.g., Rent, Sale), pre-filled with database column index [4] -->
+            Deal Type: <input type="text" name="deal_type" value="{{ listing[4] }}" required><br>
+
+            <!-- Input for number of bathrooms, pre-filled with database column index [5] -->
+            Bathrooms: <input type="number" name="bathrooms" value="{{ listing[5] }}" required><br>
+
+            <!-- Input for property price, pre-filled with database column index [6] -->
+            Price: <input type="number" name="price" value="{{ listing[6] }}" required><br>
+
+            <!-- Submit button to send updated form data back to Flask -->
+            <button type="submit">Update</button>
+        </form>
+    </div>
+</body>
+</html>

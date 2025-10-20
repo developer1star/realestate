@@ -1,0 +1,68 @@
+<!DOCTYPE html> <!-- Declare this as an HTML5 document -->
+<html>
+<head>
+    <title>Login</title> <!-- Title of the page (appears in browser tab) -->
+
+    <!-- Link to the external stylesheet stored in Flask's static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- 🔹 Top bar with background video -->
+    <div class="top-bar">
+        <!-- Background video that loops, muted, and autoplay enabled -->
+        <video autoplay muted loop playsinline class="top-video">
+            <!-- Video file loaded from Flask static folder -->
+            <source src="{{ url_for('static', filename='firework.mp4') }}" type="video/mp4">
+        </video>
+        <!-- Animated heading displayed over the video -->
+        <h1 class="animated-slide">Login</h1>
+    </div>
+
+    <!-- 🔹 Main layout container that holds sidebar + content -->
+    <div class="main-container">
+        
+        <!-- Sidebar section with navigation links -->
+        <div class="sidebar">
+            <ul>
+                <!-- Link to home page -->
+                <li><a href="{{ url_for('home') }}" class="nav-btn">Home</a></li>
+                <!-- Link to about page -->
+                <li><a href="{{ url_for('about') }}" class="nav-btn">About Us</a></li>
+                <!-- Link to contact page -->
+                <li><a href="{{ url_for('contact') }}" class="nav-btn">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Right content area (holds login form) -->
+        <div class="content">
+            
+            <!-- Container for login layout -->
+            <div class="login-container">
+                
+                <!-- Actual login form box -->
+                <div class="login-box">
+                    <h2>Welcome Back</h2> <!-- Form heading -->
+
+                    <!-- Login form (POSTs to /login route in Flask) -->
+                    <form method="POST">
+                        <!-- Username input field -->
+                        <input type="text" name="username" placeholder="Username" required>
+                        <!-- Password input field -->
+                        <input type="password" name="password" placeholder="Password" required>
+                        <!-- Login submit button -->
+                        <button type="submit">Login</button>
+                    </form>
+
+                    <!-- If error exists, display error message in red -->
+                    {% if error %}
+                        <p style="color:red; margin-top:10px;">{{ error }}</p>
+                    {% endif %}
+
+                    <!-- Link back to home page -->
+                    <a href="{{ url_for('home') }}" class="back-home">← Back to Home</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

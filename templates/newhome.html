@@ -1,0 +1,209 @@
+<!DOCTYPE html> <!-- Declare this document as HTML5 -->
+<html lang="en"> <!-- Root HTML tag, sets language to English -->
+<head>
+    <meta charset="UTF-8"> <!-- Use UTF-8 character encoding -->
+    <title>Add New Property</title> <!-- Title displayed in browser tab -->
+
+    <!-- Link to external CSS file (Flask loads it from static folder) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body> <!-- Page body begins -->
+
+    <!-- Top bar header -->
+    <div class="top-bar">
+        <h1>🏠 Add / Manage Properties</h1> <!-- Page heading -->
+    </div>
+
+    <!-- Main layout container (sidebar + content) -->
+    <div class="main-container">
+
+        <!-- Sidebar navigation -->
+        <div class="sidebar">
+            <ul>
+                <!-- Navigation links -->
+                <li><a class="nav-btn" href="{{ url_for('home') }}">Home</a></li>
+                <li><a class="nav-btn" href="{{ url_for('about') }}">About Us</a></li>
+                <li><a class="nav-btn" href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a class="nav-btn" href="{{ url_for('logout') }}">Logout</a></li>
+            </ul>
+        </div>
+
+        <!-- Right content area -->
+        <div class="content">
+            <h2>Add a New Property</h2> <!-- Section heading -->
+
+            <!-- Form for adding property data -->
+            <form action="{{ url_for('newhome') }}" method="POST" enctype="multipart/form-data">
+                <!-- Property type input -->
+                <label for="type">Property Type:</label>
+                <input type="text" id="type" name="type" placeholder="House or Apartment" required><br><br>
+
+                <!-- Size input -->
+                <label for="size">Size:</label>
+                <input type="text" id="size" name="size" placeholder="e.g. 1200 sqft" required><br><br>
+
+                <!-- City input -->
+                <label for="city">City:</label>
+                <input type="text" id="city" name="city" placeholder="Enter City" required><br><br>
+
+                <!-- Deal type dropdown -->
+                <label for="deal_type">Deal Type:</label>
+                <select id="deal_type" name="deal_type" required>
+                    <option value="">-- Select --</option> <!-- Default option -->
+                    <option value="Rent">Rent</option>
+                    <option value="Buy">Buy</option>
+                    <option value="Sell">Sell</option>
+                </select><br><br>
+
+                <!-- Number of rooms input -->
+                <label for="rooms">Number of Rooms:</label>
+                <input type="number" id="rooms" name="rooms" min="1" required><br><br>
+
+                <!-- Number of bathrooms input -->
+                <label for="bathrooms">Number of Bathrooms:</label>
+                <input type="number" id="bathrooms" name="bathrooms" min="1" required><br><br>
+
+                <!-- Price input -->
+                <label for="price">Price:</label>
+                <input type="number" id="price" name="price" min="0" step="0.01" required><br><br>
+
+                <!-- Upload photo(s) input -->
+                <label for="photos">Upload Photos (Max 3):</label>
+                <input type="file" id="photos" name="photos" accept="image/*" multiple><br><br>
+
+                <!-- Submit button -->
+                <button type="submit">Add Listing</button>
+            </form>
+
+            <hr> <!-- Horizontal line separator -->
+
+            <h2>All Listings</h2> <!-- Section heading for existing listings -->
+
+            <!-- Jinja loop: iterate over listings passed from Flask -->
+            {% for listing in listings %}
+                <div class="listing">
+                    <!-- Display listing details -->
+                    <p><strong>Type:</strong> {{ listing['property_type'] }}</p>
+                    <p><strong>Size:</strong> {{ listing['size'] }}</p>
+                    <p><strong>City:</strong> {{ listing['city'] }}</p>
+                    <p><strong>Deal:</strong> {{ listing['deal_type'] }}</p>
+                    <p><strong>Rooms:</strong> {{ listing['rooms'] }}</p>
+                    <p><strong>Bathrooms:</strong> {{ listing['bathrooms'] }}</p>
+                    <p><strong>Price:</strong> ${{ listing['price'] }}</p>
+
+                    <!-- Slideshow -->
+    <div class="slideshow" id="slideshow">
+      <div class="slides" id="slides">
+          {% for src in listing["photo_src"] %}
+            <img class="slide" src="{{ src }}" alt="photo {{ loop.index }}" />
+          {% endfor %}
+      </div>
+
+      <!-- controls -->
+      <button class="control prev" id="prev" aria-label="Previous">‹</button>
+      <button class="control next" id="next" aria-label="Next">›</button>
+
+      <!-- indicators -->
+      <div class="indicators" id="indicators"></div>
+    </div>
+
+                    <!-- Action buttons for update & delete -->
+                    <p>
+                        <a class="action-btn" href="{{ url_for('update_listing', id=listing['id']) }}">Update</a>
+                        <a class="action-btn" href="{{ url_for('delete_listing', id=listing['id']) }}">Delete</a>
+                    </p>
+                </div>
+                <hr> <!-- Divider between listings -->
+            {% endfor %}
+        </div> <!-- End of content -->
+    </div> <!-- End of main-container -->
+</body>
+<script> // Basic slider with autoplay and manual controls
+(function () {
+  const slidesEl = document.getElementById("slides");
+  const prevBtn = document.getElementById("prev");
+  const nextBtn = document.getElementById("next");
+  const indicatorsEl = document.getElementById("indicators");
+  const total = IMAGE_COUNT || 0;
+
+  if (!slidesEl || total === 0) {
+    // nothing to do
+    return;
+  }
+
+  let index = 0;
+  let autoplay = true;
+  let intervalMs = 3500;
+  let timer = null;
+
+  // create indicators
+  for (let i = 0; i < total; i++) {
+    const b = document.createElement("button");
+    b.dataset.idx = i;
+    b.addEventListener("click", (e) => {
+      goTo(parseInt(e.currentTarget.dataset.idx, 10));
+      pauseAutoplay();
+    });
+    indicatorsEl.appendChild(b);
+  }
+
+  function updateIndicators() {
+    const buttons = indicatorsEl.querySelectorAll("button");
+    buttons.forEach((b) => b.classList.remove("active"));
+    if (buttons[index]) buttons[index].classList.add("active");
+  }
+
+  function show() {
+    slidesEl.style.transform = `translateX(${-index * 100}%)`;
+    updateIndicators();
+  }
+
+  function next() {
+    index = (index + 1) % total;
+    show();
+  }
+
+  function prev() {
+    index = (index - 1 + total) % total;
+    show();
+  }
+
+  function goTo(i) {
+    index = (i + total) % total;
+    show();
+  }
+
+  function startAutoplay() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(next, intervalMs);
+  }
+
+  function pauseAutoplay() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+    autoplay = false;
+  }
+
+  // wire events
+  nextBtn.addEventListener("click", () => { next(); pauseAutoplay(); });
+  prevBtn.addEventListener("click", () => { prev(); pauseAutoplay(); });
+
+  // keyboard nav
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { next(); pauseAutoplay(); }
+    if (e.key === "ArrowLeft") { prev(); pauseAutoplay(); }
+  });
+
+  // pause on hover
+  const slideshow = document.getElementById("slideshow");
+  slideshow.addEventListener("mouseover", () => { if (timer) clearInterval(timer); });
+  slideshow.addEventListener("mouseleave", () => { if (autoplay) startAutoplay(); });
+
+  // initial
+  show();
+  if (autoplay) startAutoplay();
+})();
+</script>
+</html> <!-- End of HTML document -->
